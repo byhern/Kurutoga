@@ -97,7 +97,7 @@ function draw(k,sc=scene){U.k.value=k;R.setRenderTarget(rt2);R.render(sc,cam);R.
 
 // Course: switchbacks built from heading targets
 let h=0,x=0,z=0,base=[];
-const SEG={},signs=[];[[70,0],[90,1.3],[120,-1.35],[60,-.3],[100,1.3],[110,-1.3],[50,0],[60,.6],[60,-.6],[60,0],[200,0,'b'],[110,1.35],[120,-1.35],[100,1.2],[80,-.2],[180,-1.3,'t'],[110,1.3],[90,0],[130,-1.35],[70,0],[300,0],[100,1.25],[90,-.4],[120,-1.3],[120,1.3],[110,0]].forEach(([len,t,tag],n)=>{
+const SEG={},signs=[];[[70,0],[90,1.3],[120,-1.35],[60,-.3],[100,1.3],[110,-1.3],[50,0],[60,.6],[60,-.6],[60,0],[200,0,'b'],[110,1.35],[120,-1.35],[100,1.2],[80,-.2],[270,-1.3,'t'],[110,1.3],[90,0],[130,-1.35],[70,0],[300,0,'s'],[100,1.25],[90,-.4],[120,-1.3],[120,1.3],[110,0]].forEach(([len,t,tag],n)=>{
  const rate=n==7||n==8?.035:.075,a=base.length;
  for(let d=0;d<len;d+=2){h+=clamp(t-h,-rate,rate);x+=Math.sin(h)*2;z+=Math.cos(h)*2;base.push(new T.Vector3(x,-base.length*.14,z))}if(tag)SEG[tag]=[a,base.length]});
 const N=base.length;let P=base,H=[],K=[];
@@ -149,21 +149,23 @@ const blob=(r,y,x=0)=>{const g=new T.IcosahedronGeometry(r,0);g.translate(x,0,0)
 broad=merge([trunk(0x3a2a1c),tint(blob(1.9,4.2),0x2f5a2c),tint(blob(1.4,5.6,.7),0x3c6e34),tint(blob(1.3,4.8,-1.2),0x274c28)]),sakura=merge([trunk(0x4a3030),tint(blob(1.6,4),0xd98aa8),tint(blob(1.2,5.1,.8),0xf0b0c4),tint(blob(1.1,4.4,-1.1),0xc77493)]),
 maple=merge([trunk(0x3a241c),tint(blob(1.5,4),0xa8381c),tint(blob(1.1,5.2,.5),0xd0661f)]),bamboo=merge([-.7,0,.6,1.1].map((x,k)=>{const g=new T.CylinderGeometry(.07,.09,6+k,5);g.translate(x,0,(k%2)*.7);return[g,0x6d9444,3+k/2]})),rock=merge([tint(blob(1.1,.3),0x565b60)]);
 {const m=new T.InstancedMesh(new T.BoxGeometry(.14,1,.14),new T.MeshStandardMaterial({color:0x9aa6b8,metalness:.85,roughness:.35}),N),d=new T.Object3D();let n=0;for(let i=0;i<N;i+=3)for(const k of[-7.25,7.25]){d.position.copy(side(i,k,.45));d.rotation.y=H[i];d.updateMatrix();m.setMatrixAt(n++,d.matrix)}m.count=n;m.frustumCulled=false;scene.add(m)}
-const WF=TB+28,wtex=tex(32,64,g=>{g.fillStyle='#3f6f9e';g.fillRect(0,0,32,64);for(let i=0;i<90;i++){g.fillStyle=['#bfe4ff','#7fb4dc','#eef8ff'][i%3];g.fillRect(rnd(0,32)|0,rnd(0,64)|0,1,rnd(3,14))}});
-{const stone=new T.MeshPhongMaterial({color:0x3a4048,flatShading:true}),water=new T.MeshBasicMaterial({map:wtex,color:0x8fb0cc,transparent:true,opacity:.9,side:T.DoubleSide}),geo=new T.DodecahedronGeometry(1,0);
-for(const k of[-1,1]){for(let n=0;n<46;n++){const i=WF+(rnd(-13,13)|0),m=new T.Mesh(geo,stone),off=rnd(17,23);m.position.copy(side(i,k*off,rnd(-3,15)));m.scale.set(rnd(2,4.5),rnd(2.5,5),rnd(2,4.5));m.rotation.set(rnd(0,3),rnd(0,3),0);if(Math.abs(i-WF)<4)m.position.copy(side(i,k*(off+3),rnd(-3,12)));const q=m.position;if(base.every(b=>Math.hypot(b.x-q.x,b.z-q.z)>12.5||Math.abs(b.y-q.y)>20))scene.add(m)}
- const fall=new T.Mesh(new T.PlaneGeometry(7,19,4,8),water);fall.position.copy(side(WF,k*14.5,7));fall.lookAt(side(WF,0,7));scene.add(fall);
- const pool=new T.Mesh(new T.CircleGeometry(6,16),new T.MeshStandardMaterial({color:0x1d4a6e,metalness:.8,roughness:.15}));pool.rotation.x=-Math.PI/2;pool.position.copy(side(WF,k*13,-.3));scene.add(pool);
- for(let n=0;n<14;n++){const m=new T.Sprite(new T.SpriteMaterial({map:dot,color:0xbfd8ee,transparent:true,opacity:.22,depthWrite:false}));m.position.copy(side(WF+(rnd(-3,3)|0),k*rnd(11,14),rnd(0,2.5)));m.scale.set(4,3,1);scene.add(m)}
- const l=new T.PointLight(0x66b8ff,1.3,32,1.5);l.position.copy(side(WF,k*9,5));scene.add(l)}}
+const CA=TB+3,CB=SEG.s[0]-4,inCan=i=>{const j=H.up?N-1-i:i;return j>CA&&j<CB},wtex=tex(32,64,g=>{g.fillStyle='#3f6f9e';g.fillRect(0,0,32,64);for(let i=0;i<90;i++){g.fillStyle=['#bfe4ff','#7fb4dc','#eef8ff'][i%3];g.fillRect(rnd(0,32)|0,rnd(0,64)|0,1,rnd(3,14))}});
+{const prof=[[9.4,-1],[10.5,6],[13,12],[17,18],[27,17],[40,-8]],ramp=i=>clamp(Math.min(i-CA,CB-i)/7,0,1),
+V=(i,k,j,inset)=>{const w=j?Math.sin(i*.9+j*2.1+k)*.8+Math.sin(i*.31+j*5+k*3)*1.2:0;return side(i,k*(prof[j][0]+w-inset),j==5?-8:prof[j][1]*ramp(i)+w*ramp(i))},
+strip=(i0,i1,k,j1,inset,mat,shade)=>{const v=[],uv=[],col=[],ix=[],n=j1+1;for(let i=i0;i<=i1;i++)for(let j=0;j<n;j++){const p=V(i,k,j,inset);v.push(p.x,p.y,p.z);uv.push((i-i0)/(i1-i0),(p.y-P[i].y)/9);const c=shade?[.21,.3,.18,.27,.14,.12][j]+Math.random()*.08:1;col.push(c,c*1.02,c*1.12);
+ if(i<i1&&j<j1){const q=(i-i0)*n+j;ix.push(q,q+n,q+1,q+1,q+n,q+n+1)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();scene.add(new T.Mesh(g,mat))},
+stone=new T.MeshPhongMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide,emissive:0x070b12}),water=new T.MeshBasicMaterial({map:wtex,color:0x86aed0,transparent:true,opacity:.88,side:T.DoubleSide});
+for(const k of[-1,1]){strip(CA,CB,k,5,0,stone,true);ribbon(k*8.1,-.03,k*9.5,-.03,water,CA,CB);
+ for(let c=CA+(k<0?14:30);c<CB-8;c+=32){strip(c-3,c+3,k,3,.45,water);for(let n=0;n<9;n++){const m=new T.Sprite(new T.SpriteMaterial({map:dot,color:0xbfd8ee,transparent:true,opacity:.22,depthWrite:false}));m.position.copy(side(c+(rnd(-3,3)|0),k*rnd(8.6,9.6),rnd(0,2)));m.scale.set(3.5,2.5,1);scene.add(m)}}}}
 const leaf=new T.MeshPhongMaterial({flatShading:true,vertexColors:true,shininess:3,side:T.DoubleSide}),o=new T.Object3D(),ht=(x,z)=>{const a=clamp(Math.round((x-X0)/C),0,W-1),b=clamp(Math.round((z-Z0)/C),0,D-1);return[HT[b*W+a],DS[b*W+a]]};
 for(let a=0;a<N;a+=60)for(const[geo,num,lo,hi,dmin,s0,s1]of[[pine,300,10,44,9.8,.6,1.45],[broad,140,10.5,36,10.4,.7,1.35],[maple,45,10,24,10,.7,1.2],[sakura,24,10,18,10,.7,1.15],[bamboo,40,10,22,9.8,.7,1.2],[rock,35,8.6,20,8.8,.35,1.3],[bush,200,8.6,16,8.5,.5,1.4],[rock,25,7.9,9,7.7,.15,.45],[grass,240,8,11,7.8,.6,1.5]]){const m=new T.InstancedMesh(geo,leaf,num),mid=P[Math.min(N-1,a+30)];let n=0;
- for(let j=0;j<num;j++){const i=Math.min(N-1,a+(rnd(0,60)|0)),p=side(i,(lo+Math.pow(Math.random(),1.5)*(hi-lo))*(j%2?1:-1)),[y,d]=ht(p.x,p.z);if(y<BY+3||d<dmin||(Math.abs(i-WF)<16&&d<25&&geo!==grass)||(i>TA-4&&i<TB+4&&d<15))continue;o.position.set(p.x,y-.2,p.z);o.rotation.y=rnd(0,6);o.scale.setScalar(rnd(s0,s1));o.updateMatrix();m.setMatrixAt(n++,o.matrix)}
+ for(let j=0;j<num;j++){const i=Math.min(N-1,a+(rnd(0,60)|0)),p=side(i,(lo+Math.pow(Math.random(),1.5)*(hi-lo))*(j%2?1:-1)),[y,d]=ht(p.x,p.z);if((y<BY+3&&BR.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<40))||d<dmin||(i>CA-4&&i<CB+4)||(i>TA-4&&i<TB+4&&d<15))continue;o.position.set(p.x,y-.2,p.z);o.rotation.y=rnd(0,6);o.scale.setScalar(rnd(s0,s1));o.updateMatrix();m.setMatrixAt(n++,o.matrix)}
  m.count=n;m.geometry=geo.clone();m.geometry.boundingSphere=new T.Sphere(mid.clone(),150);scene.add(m)}
 const petals=new T.Points(new T.BufferGeometry().setFromPoints([...Array(160)].map(()=>new T.Vector3(rnd(-25,25),rnd(0,9),rnd(-25,25)))),new T.PointsMaterial({color:0xc9a0b0,size:.12}));petals.frustumCulled=false;scene.add(petals);
-for(const[from,to]of[[TA-70,TA-4],[TB+4,N]])for(let a=from;a<to;a+=50)for(const[geo,num,lo,hi,dmin,s0,s1]of[[pine,190,10,24,9.8,.8,1.6],[broad,80,10.4,22,10.4,.8,1.4],[maple,25,10,16,10,.8,1.3],[bush,110,8.6,13,8.5,.7,1.5],[grass,130,7.9,10,7.8,.8,1.6]]){const m=new T.InstancedMesh(geo,leaf,num),len=Math.min(50,to-a);let n=0;
- for(let j=0;j<num*len/50;j++){const i=Math.min(N-1,a+(rnd(0,len)|0)),p=side(i,rnd(lo,hi)*(j%2?1:-1)),[y,d]=ht(p.x,p.z);if(d<dmin||y<BY+3||(Math.abs(i-WF)<16&&d<25&&geo!==grass)||(i<TB+5&&i>TA-5&&d<15))continue;o.position.set(p.x,y-.2,p.z);o.rotation.y=rnd(0,6);o.scale.setScalar(rnd(s0,s1));o.updateMatrix();m.setMatrixAt(n++,o.matrix)}
+for(const[from,to]of[[TA-70,TA-4],[CB+4,N]])for(let a=from;a<to;a+=50)for(const[geo,num,lo,hi,dmin,s0,s1]of[[pine,190,10,24,9.8,.8,1.6],[broad,80,10.4,22,10.4,.8,1.4],[maple,25,10,16,10,.8,1.3],[bush,110,8.6,13,8.5,.7,1.5],[grass,130,7.9,10,7.8,.8,1.6]]){const m=new T.InstancedMesh(geo,leaf,num),len=Math.min(50,to-a);let n=0;
+ for(let j=0;j<num*len/50;j++){const i=Math.min(N-1,a+(rnd(0,len)|0)),p=side(i,rnd(lo,hi)*(j%2?1:-1)),[y,d]=ht(p.x,p.z);if(d<dmin||(y<BY+3&&BR.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<40))||(i>CA-4&&i<CB+4)||(i<TB+5&&i>TA-5&&d<15))continue;o.position.set(p.x,y-.2,p.z);o.rotation.y=rnd(0,6);o.scale.setScalar(rnd(s0,s1));o.updateMatrix();m.setMatrixAt(n++,o.matrix)}
  m.count=n;m.geometry=geo.clone();m.geometry.boundingSphere=new T.Sphere(P[Math.min(N-1,a+25)].clone(),130);scene.add(m)}
+for(let a=CA+6;a<CB-6;a+=50){const m=new T.InstancedMesh(pine,leaf,120),len=Math.min(50,CB-6-a);for(let j=0;j<120;j++){const i=a+(rnd(0,len)|0);o.position.copy(side(i,(j%2?1:-1)*rnd(21,28),16));o.scale.setScalar(rnd(.6,1.3));o.rotation.y=rnd(0,6);o.updateMatrix();m.setMatrixAt(j,o.matrix)}m.geometry=pine.clone();m.geometry.boundingSphere=new T.Sphere(P[a+25].clone(),130);scene.add(m)}
 const parts=[...Array(220)].map((_,i)=>{const sp=new T.Sprite(new T.SpriteMaterial({map:dot,transparent:true,depthWrite:false,blending:i<40?T.AdditiveBlending:T.NormalBlending}));sp.visible=false;scene.add(sp);return{sp,t:0}});let pf=0,ps=0;
 function puff(p,flame,color,size,life,vx,vy,vz){const q=flame?parts[pf++%40]:parts[40+ps++%180];Object.assign(q,{t:life,life,size,flame,vx,vy,vz});q.sp.material.color.set(color);q.sp.position.copy(p);q.sp.visible=true}
 function fxStep(c,dt){const at=(x,y,z)=>c.mesh.localToWorld(new T.Vector3(x,y,z));c.mesh.updateMatrixWorld();
@@ -248,7 +250,7 @@ function sound(kind){if(!AC){AC=new(window.AudioContext||window.webkitAudioConte
 function blow(v){const g=noise('highpass',2500,1);g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.3);setTimeout(()=>g.disconnect(),400)}
 function screech(k){const t=AC.currentTime;squeal.o.forEach(o=>o.frequency.setTargetAtTime((560+k*430)*o.m,t,.06));squeal.g.gain.setTargetAtTime(k?.02+k*k*.13:0,t,.05);squeal.n.gain.setTargetAtTime(k*.2,t,.05)}
 function pop(v){const g=noise('lowpass',rnd(700,1800),3);g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.09);setTimeout(()=>g.disconnect(),200)}
-const TR=['flowstate','torrential','trapper','melting','boutique','meter'],au=new Audio();let tn=-1;
+const TR=['flowstate','torrential','trapper','melting','boutique','meter','elo','kosher','loopy'],au=new Audio();let tn=-1;
 function track(){let n;do n=Math.random()*TR.length|0;while(n==tn);tn=n;au.src='music/'+TR[n]+'.mp3';au.volume=+$('vol').value;au.play().catch(()=>{});$('np').textContent='♪ '+TR[n]+' (M mutes, N skips)'}
 au.onended=track;
 const keys={},map={ArrowUp:'t',KeyW:'t',ArrowDown:'b',KeyS:'b',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'h'};
@@ -385,8 +387,8 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.033,(now-last)
  for(const c of[me,ai])c.mesh.tail.material.opacity=c.thr?.25:.85;
  const sp=Math.abs(me.v),shake=state=='end'?0:(me.hit||0)*.04+sp*.0004;me.hit=(me.hit||0)*.85;
  const fx=Math.sin(me.h),fz=Math.cos(me.h),p=me.mesh.position;
- if(state=='end'){const a=rt*.22,tun=inTun(me.i),gx=tun?p.x-fx*7:p.x+Math.sin(a)*15,gz=tun?p.z-fz*7:p.z+Math.cos(a)*15;
-  const t=new T.Vector3(gx,p.y+(tun?3:14+Math.sin(a*1.7)*3),gz);if(tun)cam.position.copy(t);else cam.position.lerp(t,1-Math.exp(-dt*2.5));look.set(p.x+fx*4,p.y,p.z+fz*4)}
+ if(state=='end'){const a=rt*.22,tun=inTun(me.i),can=inCan(me.i),gx=tun?p.x-fx*7:p.x+Math.sin(a)*(can?5:15),gz=tun?p.z-fz*7:p.z+Math.cos(a)*(can?5:15);
+  const t=new T.Vector3(gx,p.y+(tun?3:can?25:14+Math.sin(a*1.7)*3),gz);if(tun)cam.position.copy(t);else cam.position.lerp(t,1-Math.exp(-dt*2.5));look.set(p.x+fx*4,p.y,p.z+fz*4)}
  else{camH+=Math.atan2(Math.sin(me.h-camH),Math.cos(me.h-camH))*(1-Math.exp(-dt*6));
  if(hood){cam.position.set(p.x+fx*.3,p.y+1.55,p.z+fz*.3);look.set(p.x+fx*12,p.y+1+(P[Math.min(N-1,me.i+6)].y-me.y),p.z+fz*12)}
  else{const back=7.4-Math.min(sp,65)*.022;cam.position.set(p.x-Math.sin(camH)*back,p.y+2.6,p.z-Math.cos(camH)*back);
@@ -396,7 +398,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.033,(now-last)
  cam.position.x+=rnd(-shake,shake);cam.position.y+=rnd(-shake,shake);cam.lookAt(look);cam.fov+=((state=='end'?52:54+Math.min(sp,65)*.55)-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix();sky.position.copy(p);
  engines[0].set(me.rpm,me.thr,state=='end'?.45:1,0);
  const rx=ai.x-me.x,rz=ai.z-me.z,dist=Math.hypot(rx,rz);engines[1].set(ai.rpm,ai.thr,opt.duel?1/(1+dist*.08):0,clamp((-rx*fz+rz*fx)/(dist+1),-1,1));
- {const hard=c=>clamp((c.slip-1.8)/11,0,1)*Math.min(1,Math.abs(c.v)/12);screech(Math.max(hard(me),opt.duel?hard(ai)/(1+dist*.12):0))}wind.gain.value=sp*sp*.00006;wtex.offset.y=now*.0009%1;fallSnd=fallSnd||noise('lowpass',1400,.3);fallSnd.gain.value=.2*Math.max(0,1-Math.abs(me.i-WF)/45);petals.position.set(Math.round(cam.position.x/50)*50+Math.sin(now*.0006)*3,me.y-(now*.0007%2),Math.round(cam.position.z/50)*50);petals.visible=$('wx').value=='c';rain.position.set(cam.position.x,cam.position.y-8-(now*.03%5),cam.position.z);
+ {const hard=c=>clamp((c.slip-1.8)/11,0,1)*Math.min(1,Math.abs(c.v)/12);screech(Math.max(hard(me),opt.duel?hard(ai)/(1+dist*.12):0))}wind.gain.value=sp*sp*.00006;wtex.offset.y=now*.0009%1;fallSnd=fallSnd||noise('lowpass',1400,.3);fallSnd.gain.value=(inCan(me.i)?.17:0);petals.position.set(Math.round(cam.position.x/50)*50+Math.sin(now*.0006)*3,me.y-(now*.0007%2),Math.round(cam.position.z/50)*50);petals.visible=$('wx').value=='c';rain.position.set(cam.position.x,cam.position.y-8-(now*.03%5),cam.position.z);
  const ah=new T.Vector3(me.x+fx*18,me.y,me.z+fz*18);lamps.slice().sort((a,b)=>a.distanceToSquared(ah)-b.distanceToSquared(ah)).slice(0,4).forEach((l,k)=>pts[k].position.copy(l));
  for(const m of signs){const dx=m.position.x-me.x,dz=m.position.z-me.z,d=Math.hypot(dx,dz),a=(dx*fx+dz*fz)/(d||1);m.material.emissiveIntensity=.04+(d<110&&a>.8?(a-.8)*5*(1-d/110)*1.2:0)}
  hud(me.s===undefined?0:me.s-ai.s);draw(state=='end'?0:clamp((Math.abs(me.v)-18)*.0065,0,.3))}
