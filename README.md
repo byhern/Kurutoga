@@ -1,1 +1,33 @@
-https://byhern.github.io/Kurutoga/
+# Kurotōge: midnight duel
+
+A retro 3D midnight mountain-pass racing game that runs in the browser. Duel a rival, race a five-car grid, chase your own ghost, or play a friend online with a four-digit room code.
+
+## Put it online with GitHub Pages
+
+1. Unzip the download. GitHub does not unzip files for you.
+2. In your repository, choose **Add file**, then **Upload files**. Drag in everything from inside the unzipped folder: `index.html`, `README.md` and the `music` folder. `index.html` must sit at the top level, not inside another folder. Commit the changes to your main branch.
+3. Open **Settings**, then **Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, pick your main branch and the `/ (root)` folder, and press **Save**.
+4. After a few minutes the Pages screen shows your link. Share that link to play.
+
+On GitHub Free, the repository must be public for Pages to work.
+
+## Play online
+
+1. One player opens the **Online** tab and presses **Host a room**.
+2. The host picks the course and weather and shares the four-digit code.
+3. The other player opens the same page, enters the code, builds a car and presses **Ready**.
+4. The host presses **Start duel**. It is best of three.
+
+No account is needed. Keep the game window visible during a race, because browsers pause hidden tabs.
+
+## How online play works
+
+The free public [PeerJS](https://peerjs.com) service introduces the two browsers. After that the race data goes directly between them, so each player's browser can see the other's IP address. Some school, work and mobile networks block direct connections. If that happens, try another network.
+
+## Graphics
+
+The game starts on Low so it runs on modest laptops. Change it under **Graphics** and your choice is remembered on that device. There is an FPS counter in the same place.
+
+## Libraries
+
+[three.js](https://threejs.org) r128 and [PeerJS](https://peerjs.com) 1.5.4 (both MIT licensed) load from public CDNs, and the fonts load from Google Fonts, so players need an internet connection.
