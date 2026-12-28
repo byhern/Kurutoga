@@ -5,7 +5,7 @@ A retro 3D midnight mountain-pass racing game that runs in the browser. Duel a r
 ## Put it online with GitHub Pages
 
 1. Unzip the download. GitHub does not unzip files for you.
-2. In your repository, choose **Add file**, then **Upload files**. Drag in everything from inside the unzipped folder: `index.html`, `README.md` and the `music` folder. `index.html` must sit at the top level, not inside another folder. Commit the changes to your main branch.
+2. In your repository, choose **Add file**, then **Upload files**. Drag in everything from inside the unzipped folder: `index.html`, `cars.js`, `README.md` and the `music` folder. `index.html` and `cars.js` must sit at the top level, not inside another folder. Commit the changes to your main branch.
 3. Open **Settings**, then **Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, pick your main branch and the `/ (root)` folder, and press **Save**.
 4. After a few minutes the Pages screen shows your link. Share that link to play.
 
@@ -26,7 +26,7 @@ The free public [PeerJS](https://peerjs.com) service introduces the two browsers
 
 ## Graphics
 
-The game starts on Low so it runs on modest laptops. Change it under **Graphics** and your choice is remembered on that device. There is an FPS counter in the same place.
+The game starts on **Chromebook** quality so it runs on modest laptops. On a gaming PC, choose **High** under **Graphics** and your choice is remembered on that device. There is an FPS counter in the same place.
 
 ## Libraries
 
