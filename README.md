@@ -1,6 +1,6 @@
 # Kurotōge: midnight duel
 
-A retro 3D midnight mountain-pass racing game that runs in the browser. Duel a rival, race a five-car grid, chase your own ghost, or play a friend online with a four-digit room code.
+A retro 3D midnight mountain-pass racing game that runs in the browser. Duel a rival, race a five-car grid, or play a friend online with a four-digit room code.
 
 ## Put it online with GitHub Pages
 
@@ -31,5 +31,3 @@ The game starts on **Chromebook** quality so it runs on modest laptops. On a gam
 ## Libraries
 
 [three.js](https://threejs.org) r128 and [PeerJS](https://peerjs.com) 1.5.4 (both MIT licensed) load from public CDNs, and the fonts load from Google Fonts, so players need an internet connection.
-
-https://byhern.github.io/Kurutoga/
