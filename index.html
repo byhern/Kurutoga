@@ -132,6 +132,11 @@ button.tab{font-size:10px}
 .slot p{grid-column:1/-1;margin:0!important;font:10px/1.8 'Press Start 2P',monospace!important}.slot p i{display:inline-block;width:18px;height:18px;border:2px solid #eef1ff;margin-right:10px;vertical-align:middle}.slot.here{border-color:#39ff6a}.slot .two{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.slot button{font-size:9px;min-height:46px;margin:0;padding:0 6px;box-shadow:none;border-width:3px;background:#1b1f4a;color:#eef1ff;width:100%}.slot button:disabled{opacity:.4}.slot button.sure{background:#ff4d6d;color:#12100a}
 #ol-preset p{grid-column:1/-1;margin:0!important;font:10px/1.8 'Press Start 2P',monospace!important}#ol-preset .two{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}#ol-preset button{font-size:9px;min-height:46px;margin:0;padding:0 6px;box-shadow:none;border-width:3px;background:#1b1f4a;color:#eef1ff;width:100%}
 #lob{display:none;grid-column:1/-1;font-size:9px;line-height:1.8;color:#eef1ff;background:#10142e;border-left:5px solid #39ff6a;padding:8px 10px}#go:disabled{background:#333a63;color:#aeb9ee;cursor:default}
+#tabs.five button.tab{font-size:9px;padding:0 4px}.slot .two button.yes,.slot button.yes{background:#39ff6a;color:#06100a}.slot button.wide,.slot button.acc-main,.acc-in{grid-column:1/-1}.slot button.acc-main{background:#ffc53d;color:#12100a;min-height:56px;font-size:11px}
+.row>input.acc-in{grid-column:1/-1;width:100%!important;min-height:50px;box-sizing:border-box;background:#0a0d26;color:#ffd23f;border:3px solid #56619c;padding:0 12px;font:12px 'Press Start 2P',monospace}.row>input.acc-in::placeholder{color:#8d97c9}
+.slot p.acc-me{font-size:16px!important;color:#ffd23f}#menu .acc-note{margin:8px 0;font:10px/1.8 'Press Start 2P',monospace;color:#ffc53d;border-left:5px solid #ffc53d;padding:4px 10px}#menu .acc-small{margin:8px 0;font-size:14px;line-height:1.5;color:#aab4ff}
+.slot p i.dot{width:10px;height:10px;border-width:2px;background:#333a63}.slot p i.dot.on{background:#39ff6a}
+#acc-ring{display:none;color:#eef1ff;position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,88vw);box-sizing:border-box;background:#10142e;border:3px solid #eef1ff;box-shadow:6px 6px 0 #d1226b;padding:20px;text-align:center;font:11px/1.9 'Press Start 2P',monospace}#acc-ring b{display:block;font-weight:400;font-size:18px;color:#ffd23f}#acc-ring p{margin:6px 0;color:#eef1ff}#acc-ring .rec{color:#aeb9ee;font-size:9px}#acc-ring .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#acc-ring button{font-size:11px;min-height:54px;margin:0;box-shadow:none;border-width:3px;background:#1b1f4a;color:#eef1ff}#acc-ring button.yes{background:#39ff6a;color:#06100a}
 [data-f].sel{outline:3px solid #39ff6a;border-color:#39ff6a}
 #fps{display:none;position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;pointer-events:none;background:#090b1ce0;border:3px solid #eef1ff;padding:7px 10px;font-size:10px;line-height:1.4;white-space:nowrap;color:#39ff6a}#fps.mid{color:#ffc53d}#fps.bad{color:#ff4d6d}body.menu #fps{left:auto;right:16px;transform:none}
 #card{color:#fff!important;background:#05070f!important;font-size:10px;text-shadow:none}
@@ -626,7 +631,7 @@ const PAGES={look:['body','paint','rim','glow'],power:['eng','boost','exh'],hand
 SW={paint:['#f2f4f7','#e9dfc4','#a9b0ba','#4a505a','#0c0d10','#c8141e','#6d0f1d','#f0641e','#f2a51a','#f5d90a','#8fd614','#1c8a3f','#123f2a','#0d8f8c','#4fb3ee','#1550d8','#14225c','#5b2bb5','#e45fa5','#8a5a2e'],glow:['','#ffffff','#ffd9a0','#ff2a2a','#ff5a1f','#ffa51f','#ffe11f','#a8ff1f','#2bff4e','#1fffa5','#1ffff0','#1fb4ff','#1f5bff','#5a1fff','#9a1fff','#e01fff','#ff1fa8','#ff7ac0','#ff7a66','#9fd8ff']},
 SWN={paint:'White,Cream,Silver,Gunmetal,Black,Red,Maroon,Orange,Amber,Yellow,Lime,Green,Forest,Teal,Sky,Blue,Navy,Purple,Pink,Bronze'.split(','),glow:'Off (black),White,Warm white,Red,Orange,Amber,Yellow,Lime,Green,Mint,Cyan,Sky,Blue,Indigo,Violet,Magenta,Hot pink,Pink,Coral,Ice'.split(',')};
 let focusAt=0,lastCar='look';
-const items=()=>[...(['online','saved'].includes(PK[tabAt])?[...$('s-'+PK[tabAt]).querySelectorAll('[data-f]')].filter(e=>e.offsetParent&&!e.disabled):PAGES[PK[tabAt]].map(id=>$(id).parentElement).filter(e=>e.style.display!='none')),$('go'),$('help')];
+let callBtns=()=>null;const items=()=>callBtns()||[...(['online','saved','friends'].includes(PK[tabAt])?[...$('s-'+PK[tabAt]).querySelectorAll('[data-f]')].filter(e=>e.offsetParent&&!e.disabled):PAGES[PK[tabAt]].map(id=>$(id).parentElement).filter(e=>e.style.display!='none')),$('go'),$('help')];
 function modeRows(){const m=$('mode').value,show=(id,on)=>$(id).parentElement.style.display=on?'':'none';show('lvl',m=='d');show('pack',m=='g');for(const o of $('dir').options||[])if(o.value=='r'){o.disabled=o.hidden=m=='g'&&!net.role}if(m=='g'&&!net.role&&$('dir').value=='r')$('dir').value='d'}
 function focusUi(scroll){document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(!document.body.classList.contains('pad'))return;const e=items()[focusAt];if(e){e.classList.add('sel');if(scroll)e.scrollIntoView({block:'nearest'})}}
 function page(k){tabAt=PK.indexOf(k);focusAt=0;if(TOP[k]=='car')lastCar=k;for(const j of PK)$('s-'+j).style.display=j==k?'':'none';for(const t of['car','game','net','gfx'])$('t-'+t).className='tab'+(TOP[k]==t?' on':'');for(const t of['look','power','handling','saved'])$('t-'+t).className='tab'+(k==t?' on':'');
@@ -676,7 +681,22 @@ function saveSlot(i){const s=slots();if(s[i]&&sure!=i&&!sameCar(cleanCar(s[i]),c
 function loadSlot(i){const c=slots()[i];if(!c)return;sure=-1;applyCar(c);netTouched();netUi();revBlip();drawSlots()}
 const keepLocal=()=>{try{localStorage.setItem('kt_cars',JSON.stringify(slotMem))}catch(e){}},plainCar=c=>Object.fromEntries(CARF.map(k=>[k,String(c[k]??'')]));
 function putSlot(i,c){slots();slotMem[i]={...plainCar(c),at:Date.now(),...(cloud.id?{who:cloud.id}:{})};keepLocal();cloudPut(i)}
-const cloud={id:null},garNote=()=>{$('gar-note').textContent='Saved on this device only. To use your cars somewhere else, copy your garage code below.'},cloudStart=garNote,cloudPut=()=>{};
+// Account garage: every slot is one document in the player's own private space. st: off, wait, on, view (may play but not save), err
+const cloud={st:'off',id:null,col:null,ready:false,busy:[0,0,0]};
+function garNote(){const n=$('gar-note');if(!n)return;n.textContent={off:'Saved on this device only. Log in under Friends to use your cars anywhere, or copy your garage code below.',wait:'Looking for your garage...',on:'Logged in. Your garage follows you to any device.',view:'Saved on this device only.',err:'Could not reach your account just now. Your cars are safe on this device.'}[cloud.st];n.className=cloud.st=='on'?'on':''}
+const cloudSt=s=>{cloud.st=s;garNote()};
+async function cloudPut(i){if(!cloud.ready||cloud.st=='view'||cloud.busy[i])return;cloud.busy[i]=1;try{for(let tries=0;slotMem[i]&&!slotMem[i].up;){const c=slotMem[i],col=cloud.col;try{await col.doc('slot'+(i+1)).set({car:plainCar(c),at:c.at||1});if(cloud.col!==col)return;if(slotMem[i]===c||slotMem[i].at===c.at){slotMem[i]={...slotMem[i],at:c.at||1,up:1,who:cloud.id};keepLocal()}cloudSt('on')}
+  catch(e){if(e&&e.code=='invalid_argument'){cloudSt('view');break}if(++tries>1){cloudSt('err');break}await new Promise(r=>setTimeout(r,1500+Math.random()*1500))}}}finally{cloud.busy[i]=0}}
+function cloudMerge(q){const R=[null,null,null];q.docs.forEach(d=>{const m=/^slot([123])$/.exec(d.id),v=d.data();if(m&&v&&v.car&&typeof v.car=='object')R[m[1]-1]={...plainCar(v.car),at:+v.at||1,up:1,who:cloud.id}});
+ slots();const first=!cloud.ready,stray=[];for(let i=0;i<3;i++){const r=R[i];let l=slotMem[i];if(l&&l.who&&l.who!==cloud.id)l=slotMem[i]=null; // another player's car on a shared computer
+  if(!r)continue;if(!l||sameCar(l,r))slotMem[i]=r;else if(l.who){if(r.at>=l.at)slotMem[i]=r}else{stray.push(l);slotMem[i]=r}}
+ // cars saved here before there was an account copy: use an empty slot, or keep them aside
+ for(const c of stray){const e=slotMem.findIndex(x=>!x);if(e>=0)slotMem[e]={...plainCar(c),at:Date.now()};else try{localStorage.setItem('kt_cars_old',JSON.stringify(stray))}catch(e){}}
+ keepLocal();cloud.ready=true;if(first||cloud.st=='err')cloudSt('on');if(state=='menu'&&PK[tabAt]=='saved')drawSlots();if(first)setTimeout(()=>[0,1,2].forEach(cloudPut),0)}
+const lastId=v=>{try{if(v===undefined)return localStorage.getItem('kt_who');v?localStorage.setItem('kt_who',v):localStorage.removeItem('kt_who')}catch(e){}return null};
+function cloudStart(){cloud.id=lastId();garNote()} // who used this browser last, so a car saved before the login finishes still counts as theirs
+function cloudOpen(id,store){if(cloud.stop)cloud.stop();cloud.id=id;lastId(id);cloud.ready=false;cloud.busy=[0,0,0];cloud.col=store;cloudSt('wait');cloud.stop=store.onSnapshot(q=>{if(q.metadata.fromCache||q.metadata.hasPendingWrites||cloud.id!==id)return;cloudMerge(q)},()=>{if(cloud.id!==id)return;cloud.ready=false;cloudSt('err')})}
+function cloudClose(){if(cloud.stop)cloud.stop();const id=cloud.id;Object.assign(cloud,{stop:null,id:null,col:null,ready:false,busy:[0,0,0]});lastId(null);slots();slotMem=slotMem.map(c=>c&&c.up&&c.who===id?null:c);keepLocal();cloudSt('off');if(state=='menu'&&PK[tabAt]=='saved')drawSlots()} // cars already safe in the account leave a shared computer
 // garage code: the three cars as text, with a check so a mistyped code is refused
 const codeSum=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
 function garageCode(){const b=btoa(JSON.stringify(slots().map(c=>c?CARF.map(k=>plainCar(cleanCar(c))[k]):0))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return'KG1.'+b+'.'+codeSum(b)}
@@ -693,7 +713,7 @@ const getPreset=()=>{try{const p=JSON.parse(localStorage.getItem('kt_1v1'));if(p
 function savePreset(){net.preset=curCar();try{localStorage.setItem('kt_1v1',JSON.stringify(net.preset))}catch(e){}}
 const send=p=>{if(net.room)net.room.presence(p).catch(()=>{})};
 const DN={d:'Downhill',u:'Uphill',r:'Boomerang'},WN={c:'Clear',r:'Rain',f:'Fog'};
-function push(){if(!net.room)return;if(net.role=='host')send({role:'host',car:cleanCar(getPreset()),set:{dir:$('dir').value,wx:$('wx').value},with:net.opp?net.opp.peer:null});else send({role:'guest',car:curCar(),ready:net.ready})}
+const myId=()=>typeof acc=='object'&&acc.user?acc.user.uid:null;function push(){if(!net.room)return;if(net.role=='host')send({role:'host',car:cleanCar(getPreset()),set:{dir:$('dir').value,wx:$('wx').value},with:net.opp?net.opp.peer:null,drv:myId()});else send({role:'guest',car:curCar(),ready:net.ready,drv:myId()})}
 function netTouched(){if(net.role=='guest'){if(net.ready){net.ready=false;net.note='You changed your car. Press Ready again when it is done.'}push()}}
 function netUi(){const inR=!!net.role,host=net.role=='host',o=net.opp&&net.opp.presence,show=(id,on)=>$(id).style.display=on?'':'none';
  show('ol-idle',!inR);show('ol-room',inR);show('ol-leave',inR);show('ol-load',!host);$('ol-num').textContent=net.code;$('ol-cap').textContent=host?'Give this code to your opponent':'You are in room';
@@ -998,4 +1018,90 @@ const tape=()=>document.body.classList.toggle('tape',!!$('vhsOn').value);$('vhsO
 $('msg').onclick=next;$('back').onclick=garage;
 loadGfx();volReady=true;tape();resize();setQ();$('map').style.display='none';preview();requestAnimationFrame(frame);
 menuMusic();
+// Accounts for the web version: Google login, one driver name per account, synced garage, friends and challenges.
+// This block is public by design. The rules in firestore.rules are what protect the data.
+const FIREBASE={apiKey:'AIzaSyDsRIK-oHOTr74B_a9GkMMckdSo5RCWnpY',authDomain:'kurutoga.firebaseapp.com',projectId:'kurutoga',storageBucket:'kurutoga.firebasestorage.app',messagingSenderId:'147781653822',appId:'1:147781653822:web:35f96ffe0fc5d2368c086f'};
+const acc={fb:null,user:null,card:null,links:new Map(),names:new Map(),seen:new Map(),offs:[],tries:new Map(),watch:new Map(),skew:0,note:'',st:'load',calling:null,ring:null,beat:0};
+const DAY=864e5,RING=45e3,aEl=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},aBtn=(x,f,c)=>{const b=aEl('button',c||'',x);b.type='button';b.setAttribute('data-f','');b.onclick=f;return b};
+const srvNow=()=>Date.now()+acc.skew,stampMs=t=>t&&t.toMillis?t.toMillis():0,aSay=t=>{acc.note=t;drawAcc()};
+const BADNAMES=/fuck|shit|bitch|cunt|nigg|fagg|rape|nazi|hitler|whore|slut|dick|cock|penis|vagina|porn|retard/,TAKEN=['admin','moderator','kurotoge','kurutoga','ghost_king','apex_yokai','night_shift','slope_rats','opponent','challenger','host'];
+const plainName=n=>n.toLowerCase().replace(/[0134578_]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t',8:'b',_:''}[c]));
+function nameProblem(n){return!/^[A-Za-z0-9_]{3,16}$/.test(n)?'Use 3 to 16 letters, numbers or underscores.':BADNAMES.test(plainName(n))||TAKEN.includes(n.toLowerCase())?'Please pick a different name.':''}
+const why_=e=>{const c=String(e&&e.code||'');return c.includes('unauthorized-domain')?'This site is not allowed to log in yet. In Firebase, open Authentication, Settings, Authorized domains and add '+location.hostname+'.':c.includes('operation-not-allowed')||c.includes('configuration-not-found')?'Google login is not switched on in Firebase yet.':c.includes('popup-blocked')?'Your browser blocked the login window. Allow pop-ups for this site and try again.':c.includes('popup-closed')||c.includes('cancelled-popup')?'':c.includes('permission-denied')?'The database said no. The security rules may not be in place yet.':c.includes('not-found')?'The database has not been created in Firebase yet.':c.includes('resource-exhausted')?'The free daily limit has been reached. It resets tomorrow.':'Could not reach the account service. Check your connection and try again.'};
+// ---------- loading and login
+async function accLoad(){for(const v of['12.19.0','12.18.0']){try{const u='https://www.gstatic.com/firebasejs/'+v+'/firebase-',[a,b,c]=await Promise.all([import(u+'app.js'),import(u+'auth.js'),import(u+'firestore.js')]),app=a.initializeApp(FIREBASE);acc.fb={...b,...c,auth:b.getAuth(app),db:c.getFirestore(app)};break}catch(e){}}
+ if(!acc.fb){acc.st='off';drawAcc();return}acc.fb.onAuthStateChanged(acc.fb.auth,u=>u?accIn(u):accOut())}
+const ref_=(...p)=>acc.fb.doc(acc.fb.db,...p);
+async function accLogin(){if(!acc.fb)return;aSay('');try{const g=new acc.fb.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});await acc.fb.signInWithPopup(acc.fb.auth,g)}catch(e){aSay(why_(e))}}
+async function accIn(u){accStop();acc.user=u;acc.card=null;acc.st='wait';drawAcc();try{const s=await acc.fb.getDoc(ref_('users',u.uid));if(acc.user!==u)return;acc.st='in';if(s.exists())accReady(s.data());else drawAcc()}catch(e){acc.st='in';acc.broken=true;aSay(why_(e))}
+ cloudOpen(u.uid,{doc:k=>({set:v=>acc.fb.setDoc(ref_('garages',u.uid,'slots',k),v)}),onSnapshot:(f,e)=>acc.fb.onSnapshot(acc.fb.collection(acc.fb.db,'garages',u.uid,'slots'),{includeMetadataChanges:true},f,e)})}
+function accStop(){acc.offs.forEach(f=>f());acc.offs=[];acc.watch.forEach(f=>f());acc.watch.clear();acc.links.clear();acc.names.clear();acc.seen.clear();acc.tries.clear();acc.timed=false;acc.calling=null;clearInterval(acc.beat);acc.broken=false;hideRing()}
+function accOut(){accStop();if(acc.user)cloudClose();acc.user=acc.card=null;acc.st='out';drawAcc()}
+async function accLogout(){try{if(acc.user)await Promise.race([acc.fb.deleteDoc(ref_('online',acc.user.uid)),new Promise(r=>setTimeout(r,1500))])}catch(e){}acc.note='';await acc.fb.signOut(acc.fb.auth)}
+// ---------- driver name: a claim and the driver card are written together, or not at all
+async function claimName(n){const bad=nameProblem(n);if(bad)return aSay(bad);const key=n.toLowerCase(),uid=acc.user.uid,F=acc.fb;aSay('Checking...');
+ try{const r=await F.runTransaction(F.db,async t=>{const nm=ref_('names',key),us=ref_('users',uid),a=await t.get(nm),u=await t.get(us),old=u.exists()?u.data():null;
+   if(old&&srvNow()-stampMs(old.at)<30*DAY)return'You can change your name once every 30 days.';const same=old&&old.key===key;
+   if(!same&&a.exists()&&(a.data().uid!==''||srvNow()-stampMs(a.data().at)<30*DAY))return'That name is taken. Try another one.';
+   if(!same){t.set(nm,{uid,at:F.serverTimestamp()});if(old)t.set(ref_('names',old.key),{uid:'',at:F.serverTimestamp()})}t.set(us,{name:n,key,at:F.serverTimestamp()});return''});
+  if(r)return aSay(r);acc.rename=false;const s=await F.getDoc(ref_('users',uid));accReady(s.data());aSay('You are '+n+'.')}
+ catch(e){aSay(String(e&&e.code).includes('permission-denied')?'That name was just taken, or the security rules are not in place yet. Try another one.':why_(e))}}
+// ---------- friends
+function accReady(card){const first=!acc.card;acc.card=card;drawAcc();if(!first)return;const F=acc.fb,uid=acc.user.uid;
+ const beat=()=>{if(document.visibilityState=='visible'&&acc.user)F.setDoc(ref_('online',uid),{at:F.serverTimestamp()}).then(async()=>{if(acc.timed)return;acc.timed=true;const s=await F.getDoc(ref_('online',uid)),t=stampMs(s.data().at);if(t&&Math.abs(Date.now()-t)>2e4){acc.skew=t-Date.now();drawAcc()}}).catch(()=>{})};beat();acc.beat=setInterval(beat,75e3);
+ const vis=()=>{if(document.visibilityState=='visible')beat()};document.addEventListener('visibilitychange',vis);acc.offs.push(()=>document.removeEventListener('visibilitychange',vis));
+ acc.offs.push(F.onSnapshot(F.query(F.collection(F.db,'links'),F.where('users','array-contains',uid)),q=>{const now=new Map();q.docs.forEach(d=>now.set(d.id,{id:d.id,...d.data()}));acc.links=now;now.forEach(meet);acc.watch.forEach((f,k)=>{if(![...now.values()].some(l=>l.st=='ok'&&other(l)===k)){f();acc.watch.delete(k);acc.seen.delete(k)}});calls();drawAcc()},e=>aSay(why_(e))));
+ const tick=setInterval(()=>{calls();if(state=='menu'&&PK[tabAt]=='friends'&&document.activeElement.tagName!='INPUT')drawAcc()},5000);acc.offs.push(()=>clearInterval(tick))}
+const other=l=>l.users[0]===acc.user.uid?l.users[1]:l.users[0],nameOf=l=>acc.names.get(other(l))||'...',isOn=l=>srvNow()-(acc.seen.get(other(l))||0)<17e4;
+function meet(l){const o=other(l),F=acc.fb;if(!acc.names.has(o)){acc.names.set(o,'');F.getDoc(ref_('users',o)).then(s=>{if(s.exists()){acc.names.set(o,s.data().name);drawAcc()}}).catch(()=>acc.names.delete(o))}
+ if(l.st=='ok'&&!acc.watch.has(o)&&acc.watch.size<60)acc.watch.set(o,F.onSnapshot(ref_('online',o),s=>{acc.seen.set(o,s.exists()?stampMs(s.data().at):0);drawAcc()},()=>{acc.watch.delete(o);const n=acc.tries.get(o)||0;acc.tries.set(o,n+1);if(n<5)setTimeout(()=>{const k=acc.links.get(l.id);if(acc.user&&k)meet(k)},3000)}))}
+async function addFriend(n){n=n.trim();if(!/^[A-Za-z0-9_]{3,16}$/.test(n))return aSay('Type their driver name exactly.');const F=acc.fb,uid=acc.user.uid;aSay('Looking...');
+ try{const s=await F.getDoc(ref_('names',n.toLowerCase())),o=s.exists()?s.data().uid:'';if(!o)return aSay('No driver is called '+n+'.');if(o===uid)return aSay('That is you.');const users=[uid,o].sort(),id=users.join('_'),l=acc.links.get(id);
+  if(l&&l.st=='ok')return aSay(n+' is already your friend.');if(l&&l.from!==uid)return answer(l,true);if(!l)await F.setDoc(ref_('links',id),{users,from:uid,st:'ask',at:F.serverTimestamp(),call:null,a:0,b:0});$('acc-add').value='';aSay('Friend request sent to '+n+'.')}catch(e){aSay(why_(e))}}
+async function answer(l,yes){try{await acc.fb.updateDoc(ref_('links',l.id),{st:yes?'ok':'no',at:acc.fb.serverTimestamp()});aSay(yes?'You and '+nameOf(l)+' are friends.':'')}catch(e){aSay(why_(e))}}
+let cutId='',cutT;function unfriend(l){if(cutId!==l.id){cutId=l.id;clearTimeout(cutT);cutT=setTimeout(()=>{cutId='';drawAcc()},4000);return drawAcc()}cutId='';acc.fb.deleteDoc(ref_('links',l.id)).catch(e=>aSay(why_(e)))}
+// ---------- challenges: the caller opens a room, the friend gets its code through the shared document
+const setCall=(l,c)=>acc.fb.updateDoc(ref_('links',l.id),{call:c}).catch(()=>{});
+async function challenge(l){if(net.busy||acc.calling)return;if(net.role&&!(net.role=='host'&&!net.opp))return aSay('Leave your current room first.');aSay('Opening a room...');if(!net.role)await hostRoom();if(net.role!='host'||!net.code)return page('friends'),aSay(net.note||'Could not open a room.');
+ acc.calling={id:l.id,t:Date.now(),up:false};try{await acc.fb.updateDoc(ref_('links',l.id),{call:{by:acc.user.uid,code:net.code,at:acc.fb.serverTimestamp()}});if(acc.calling)acc.calling.up=true;net.note='Calling '+nameOf(l)+'... Room '+net.code;netUi();acc.note='';drawAcc()}catch(e){acc.calling=null;leaveRoom('');page('friends');aSay(why_(e))}}
+function endCall(text){const c=acc.calling;acc.calling=null;if(!c)return;const l=acc.links.get(c.id);if(l&&l.call&&l.call.by===acc.user.uid)setCall(l,null);if(text&&net.role=='host'&&!net.opp){leaveRoom('');page('friends');aSay(text)}}
+function calls(){if(!acc.user)return;const uid=acc.user.uid,c=acc.calling;
+ if(c){const l=acc.links.get(c.id);if(net.opp){acc.calling=null;if(l&&l.call)setCall(l,null)}else if(net.role!='host')endCall('');else if(c.up&&l&&l.call&&l.call.by!==uid){const code=l.call.code;acc.calling=null;leaveRoom('');acceptRing(l,code);return}else if(c.up&&(!l||!l.call))endCall((l?nameOf(l):'Your friend')+' cannot race right now.');else if(Date.now()-c.t>RING)endCall(nameOf(l)+' did not answer.')}
+ let hot=null;acc.links.forEach(l=>{if(l.st=='ok'&&l.call&&l.call.by!==uid&&(!stampMs(l.call.at)||srvNow()-stampMs(l.call.at)<RING))hot=hot||l});
+ if(acc.joining&&!net.busy&&(!hot||hot.id!==acc.joining))acc.joining=null;
+ if(hot&&(net.role||net.busy||state!='menu')){if(acc.joining!==hot.id&&!(acc.calling&&acc.calling.id===hot.id))setCall(hot,null);hot=null}
+ if(hot&&nameOf(hot)!='...'){if(!acc.ring||acc.ring.id!==hot.id||acc.ring.code!==hot.call.code)showRing(hot)}else if(!hot)hideRing()}
+function showRing(l){acc.ring={id:l.id,code:l.call.code};const b=$('acc-ring');b.textContent='';const rec=l.users[0]===acc.user.uid?[l.a,l.b]:[l.b,l.a];b.append(aEl('b','',nameOf(l)),aEl('p','','challenges you to a duel, best of 3.'),aEl('p','rec','Your record: '+rec[0]+' to '+rec[1]));const two=aEl('div','two');two.append(aBtn('Race',()=>acceptRing(l),'yes'),aBtn('Not now',()=>{hideRing();setCall(l,null)}));b.append(two);b.style.display='block';focusAt=0;focusUi();try{beep();setTimeout(beep,260)}catch(e){}}
+function hideRing(){acc.ring=null;const b=$('acc-ring');if(b)b.style.display='none'}
+async function acceptRing(l,c){const code=c||acc.ring&&acc.ring.code;hideRing();if(!code||acc.joining)return;acc.joining=l.id;page('online');digits().forEach((d,i)=>d.value=code[i]);await joinRoom();if(net.role!='guest'){acc.joining=null;setCall(l,null);const m=net.note;page('friends');aSay(m||'That room has closed.')}}
+callBtns=()=>acc.ring?[...$('acc-ring').querySelectorAll('button')]:null;
+// ---------- hooks into the race: real names, and the loser reports the win
+const foeLink=()=>{const u=net.opp&&net.opp.presence.drv;if(!acc.user||typeof u!='string')return null;for(const l of acc.links.values())if(l.st=='ok'&&other(l)===u)return l;return null};
+{const f=showIntro;showIntro=function(){f();const l=net.live&&foeLink();if(l)$('intro').textContent=$('intro').textContent.replace(/VS (CHALLENGER|HOST)/,'VS '+nameOf(l))}}
+{const f=startRun;startRun=function(){f();const l=net.live&&foeLink();if(l&&ai)ai.name=nameOf(l)}}
+{const f=finish;finish=function(){f();const l=net.live&&foeLink();if(l&&over()&&match.w[1]>match.w[0]&&acc.told!==net.code+net.n){acc.told=net.code+net.n;acc.fb.updateDoc(ref_('links',l.id),{[l.users[0]===acc.user.uid?'b':'a']:acc.fb.increment(1)}).catch(()=>{})}}}
+// ---------- the Friends page
+PAGES.friends=[];PK.push('friends');TOP.friends='acc';
+{const t=aEl('button','tab','Friends');t.id='t-acc';t.onclick=()=>page('friends');$('t-net').after(t);$('tabs').classList.add('five');const s=aEl('div');s.id='s-friends';s.style.display='none';$('s-online').after(s);const r=aEl('div');r.id='acc-ring';r.setAttribute('role','dialog');document.body.append(r)}
+{const f=page;page=function(k){f(k);$('t-acc').className='tab'+(k=='friends'?' on':'');if(k=='friends')drawAcc()}}
+function drawAcc(){const box=$('s-friends');if(!box)return;const wait=[...acc.links.values()].filter(l=>l.st=='ask'&&l.from!==acc.user.uid).length;$('t-acc').textContent=wait?'Friends ('+wait+')':'Friends';if(state!='menu'||PK[tabAt]!='friends')return;
+ const sig=JSON.stringify([acc.st,acc.note,acc.card&&acc.card.name,acc.rename,acc.broken,cutId,acc.calling&&acc.calling.id,acc.card&&srvNow()-stampMs(acc.card.at)>30*DAY,[...acc.links.values()].map(l=>[l.id,l.st,l.from,l.a,l.b,nameOf(l),isOn(l)])]);if(sig===acc.sig&&box.children.length)return;acc.sig=sig;
+ const keep=document.activeElement&&box.contains(document.activeElement)&&document.activeElement.tagName=='INPUT'?document.activeElement:null,typed=keep&&keep.value,kid=keep&&keep.id,was=['acc-add','acc-name'].map(i=>$(i)&&$(i).value||'');box.textContent='';
+ const row=(t,...x)=>{const r=aEl('div','row slot');if(t)r.append(aEl('span','',t));r.append(...x);box.append(r);return r},two=(...b)=>{const d=aEl('div','two');d.append(...b);return d},inp=(id,ph,go)=>{const i=aEl('input','acc-in');i.id=id;i.placeholder=ph;i.maxLength=16;i.spellcheck=false;i.autocomplete='off';i.setAttribute('aria-label',ph);i.value=was[id=='acc-add'?0:1];i.oninput=e=>e.stopPropagation();i.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')go()};return i};
+ const note=()=>{if(acc.note)box.append(aEl('p','acc-note',acc.note))};
+ if(acc.st=='load'||acc.st=='wait'){row('Account',aEl('p','','Loading...'));return}
+ if(acc.st=='off'){row('Account',aEl('p','','Could not reach the login service. You can still race and use room codes.'));return}
+ if(acc.st=='out'){row('Account',aEl('p','','Log in to take your garage anywhere, add friends and challenge them.'),aBtn('Log in with Google','' ,'acc-main'));box.querySelector('.acc-main').onclick=accLogin;box.append(aEl('p','acc-small','Other drivers only ever see the driver name you pick, never your email or real name.'));note();return}
+ const pick=()=>claimName($('acc-name').value.trim());
+ if(!acc.card){if(!acc.broken)row('Pick your driver name',aEl('p','','It belongs only to you. 3 to 16 letters, numbers or underscores.'),inp('acc-name','Driver name',pick),two(aBtn('Take this name',pick),aBtn('Log out',accLogout)));else row('Account',two(aBtn('Try again',()=>{acc.note='';accIn(acc.user)}),aBtn('Log out',accLogout)));note()}
+ else{const may=srvNow()-stampMs(acc.card.at)>30*DAY;
+  if(acc.rename)row('New driver name',aEl('p','','Your old name is held for 30 days, then anyone can take it.'),inp('acc-name','Driver name',pick),two(aBtn('Take this name',pick),aBtn('Keep '+acc.card.name,()=>{acc.rename=false;aSay('')})));
+  else row('Your driver name',aEl('p','acc-me',acc.card.name),may?two(aBtn('Change name',()=>{acc.rename=true;aSay('')}),aBtn('Log out',accLogout)):aBtn('Log out',accLogout,'wide'));
+  const add=()=>addFriend($('acc-add').value);row('Add a friend',inp('acc-add','Their driver name',add),aBtn('Send request',add,'wide'));note();const L=[...acc.links.values()];
+  L.filter(l=>l.st=='ask'&&l.from!==acc.user.uid).forEach(l=>row('Friend request',aEl('p','',nameOf(l)+' wants to be friends.'),two(aBtn('Accept',()=>answer(l,true)),aBtn('Decline',()=>answer(l,false)))));
+  L.filter(l=>l.st=='ok').sort((a,b)=>isOn(b)-isOn(a)||nameOf(a).localeCompare(nameOf(b))).forEach(l=>{const on=isOn(l),rec=l.users[0]===acc.user.uid?[l.a,l.b]:[l.b,l.a],p=aEl('p');p.append(aEl('i',on?'dot on':'dot'),nameOf(l)+(on?', online':', offline'),aEl('br'),'You '+rec[0]+', them '+rec[1]);const c=aBtn(acc.calling&&acc.calling.id===l.id?'Calling...':'Challenge',()=>challenge(l),on?'yes':'');c.disabled=!on||!!acc.calling;row('',p,two(c,aBtn(cutId===l.id?'Press again':'Remove',()=>unfriend(l),cutId===l.id?'sure':'')))});
+  L.filter(l=>l.st!='ok'&&l.from===acc.user.uid).forEach(l=>row('',aEl('p','','Waiting for '+nameOf(l)+' to accept.')));
+  if(!L.some(l=>l.st=='ok'))box.append(aEl('p','acc-small','No friends yet. Ask for their driver name, or tell them yours.'))}
+ if(kid&&$(kid)){$(kid).value=typed;$(kid).focus()}focusUi()}
+page(PK[tabAt]);setTimeout(accLoad,400);
 </script></body></html>

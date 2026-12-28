@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function newData() { return request.resource.data; }
+    function userAfter(uid) { return getAfter(/databases/$(database)/documents/users/$(uid)).data; }
+    function nameAfter(key) { return getAfter(/databases/$(database)/documents/names/$(key)).data; }
+    function linkId(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
+    function areFriends(a, b) {
+      return exists(/databases/$(database)/documents/links/$(linkId(a, b)))
+        && get(/databases/$(database)/documents/links/$(linkId(a, b))).data.st == 'ok';
+    }
+
+    // One document per driver name. This is what makes names unique.
+    match /names/{key} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && newData().keys().hasOnly(['uid', 'at'])
+        && newData().uid == me() && newData().at == request.time
+        && userAfter(me()).key == key;
+      allow update: if signedIn()
+        && newData().keys().hasOnly(['uid', 'at']) && newData().at == request.time
+        && ((resource.data.uid == '' && request.time > resource.data.at + duration.value(30, 'd')
+              && newData().uid == me() && userAfter(me()).key == key)
+          || (resource.data.uid == me() && newData().uid == '' && userAfter(me()).key != key));
+    }
+
+    // Public driver card: the name only, never an email or a real name.
+    match /users/{uid} {
+      allow get: if signedIn();
+      allow create: if signedIn() && uid == me()
+        && newData().keys().hasOnly(['name', 'key', 'at'])
+        && newData().name.matches('^[A-Za-z0-9_]{3,16}$')
+        && newData().key == newData().name.lower()
+        && newData().at == request.time
+        && nameAfter(newData().key).uid == me();
+      allow update: if signedIn() && uid == me()
+        && newData().keys().hasOnly(['name', 'key', 'at'])
+        && newData().name.matches('^[A-Za-z0-9_]{3,16}$')
+        && newData().key == newData().name.lower()
+        && newData().at == request.time
+        && request.time > resource.data.at + duration.value(30, 'd')
+        && (newData().key == resource.data.key
+          || (nameAfter(newData().key).uid == me() && nameAfter(resource.data.key).uid == ''));
+    }
+
+    // Saved cars: only their owner can see or change them.
+    match /garages/{uid}/slots/{slot} {
+      allow read: if signedIn() && uid == me();
+      allow create, update: if signedIn() && uid == me()
+        && slot.matches('^slot[123]$')
+        && newData().keys().hasOnly(['car', 'at'])
+        && newData().car.keys().hasOnly(['body', 'paint', 'rim', 'glow', 'eng', 'boost', 'exh', 'wing', 'sus', 'tyre']) && newData().at is number;
+      allow delete: if signedIn() && uid == me();
+    }
+
+    // Last seen: only friends can look.
+    match /online/{uid} {
+      allow get: if signedIn() && (uid == me() || areFriends(uid, me()));
+      allow create, update: if signedIn() && uid == me()
+        && newData().keys().hasOnly(['at']) && newData().at == request.time;
+      allow delete: if signedIn() && uid == me();
+    }
+
+    // Friendships: the request, the challenge and the win record between two drivers.
+    match /links/{id} {
+      allow read: if signedIn() && me() in resource.data.users;
+      allow create: if signedIn()
+        && newData().keys().hasOnly(['users', 'from', 'st', 'at', 'call', 'a', 'b'])
+        && newData().users.size() == 2
+        && newData().users[0] < newData().users[1]
+        && id == newData().users[0] + '_' + newData().users[1]
+        && me() in newData().users
+        && newData().from == me() && newData().st == 'ask' && newData().at == request.time
+        && newData().call == null && newData().a == 0 && newData().b == 0
+        && exists(/databases/$(database)/documents/users/$(newData().users[0]))
+        && exists(/databases/$(database)/documents/users/$(newData().users[1]));
+      allow update: if signedIn() && me() in resource.data.users && (
+        // answer a request: only the driver who was asked
+        (newData().diff(resource.data).affectedKeys().hasOnly(['st', 'at'])
+          && resource.data.from != me() && resource.data.st in ['ask', 'no']
+          && newData().st in ['ok', 'no'] && newData().at == request.time)
+        // challenge a friend, or clear the challenge
+        || (resource.data.st == 'ok'
+          && newData().diff(resource.data).affectedKeys().hasOnly(['call'])
+          && (newData().call == null
+            || (newData().call.keys().hasOnly(['by', 'code', 'at'])
+              && newData().call.by == me() && newData().call.at == request.time
+              && newData().call.code.matches('^[0-9]{4}$'))))
+        // win record: you can only add a win for the other driver, so the loser reports it
+        || (resource.data.st == 'ok' && me() == resource.data.users[0]
+          && newData().diff(resource.data).affectedKeys().hasOnly(['b'])
+          && newData().b == resource.data.b + 1)
+        || (resource.data.st == 'ok' && me() == resource.data.users[1]
+          && newData().diff(resource.data).affectedKeys().hasOnly(['a'])
+          && newData().a == resource.data.a + 1));
+      allow delete: if signedIn() && me() in resource.data.users
+        && (resource.data.st != 'no' || resource.data.from != me());
+    }
+  }
+}
