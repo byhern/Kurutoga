@@ -31,5 +31,3 @@ The game starts on Low so it runs on modest laptops. Change it under **Graphics*
 ## Libraries
 
 [three.js](https://threejs.org) r128 and [PeerJS](https://peerjs.com) 1.5.4 (both MIT licensed) load from public CDNs, and the fonts load from Google Fonts, so players need an internet connection.
-
-https://byhern.github.io/Kurutoga/
