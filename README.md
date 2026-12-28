@@ -31,3 +31,7 @@ The game starts on **Chromebook** quality so it runs on modest laptops. On a gam
 ## Libraries
 
 [three.js](https://threejs.org) r128 and [PeerJS](https://peerjs.com) 1.5.4 (both MIT licensed) load from public CDNs, and the fonts load from Google Fonts, so players need an internet connection.
+
+## Saved cars
+
+Each player's three saved cars are kept in their own browser. To move them to another device, open Car, Saved, press **Copy my code**, and paste the code into the same page there.
