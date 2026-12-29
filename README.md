@@ -11,7 +11,11 @@ Choose the map under **Game mode**. Online, the host chooses it.
 
 **Drifting** scores points on both maps. Mizuiro Bay has six drift zones, marked with pink and blue kerbs, where points count double and sliding fills your boost. Hitting a wall loses the points you have not banked yet. Your best score on each map is kept in the browser.
 
-**The start:** during the countdown, tap the gas to keep the revs in the green until GO. That gives a perfect start. Too many revs and the wheels spin.
+**The start:** during the countdown, tap the gas to keep the revs in the green until GO. That gives a perfect launch. Too many revs and the wheels spin.
+
+**Boomerang:** race down, drift round the last traffic cone at the far end of the lot (the checkpoint) and race back up. Cars that have passed the checkpoint and cars that have not go straight through each other, so there are no head-on crashes.
+
+**Contact:** the driver who starts it gets a strike. It costs speed, boost and engine power, and each strike is worse than the last. A hard hit counts twice. A strike fades after 25 clean seconds.
 
 **Watching:** once you finish an online race, or in any replay, press left or right (LB or RB on a controller) to switch between drivers.
 
