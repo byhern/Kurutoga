@@ -15,7 +15,7 @@ Choose the map under **Game mode**. Online, the host chooses it.
 
 **Boomerang:** race down, drift round the last traffic cone at the far end of the lot (the checkpoint) and race back up. Cars that have passed the checkpoint and cars that have not go straight through each other, so there are no head-on crashes.
 
-**Contact:** the driver who starts it gets a strike. It costs speed, boost and engine power, and each strike is worse than the last. A hard hit counts twice. A strike fades after 25 clean seconds.
+**Contact:** the driver who starts it gets a strike. It costs speed, boost and engine power, and each strike is worse than the last. A hard hit counts twice. A strike fades after 25 clean seconds. Rubbing side by side never gives a strike.
 
 **Watching:** once you finish an online race, or in any replay, press left or right (LB or RB on a controller) to switch between drivers.
 
