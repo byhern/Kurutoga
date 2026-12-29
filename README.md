@@ -11,6 +11,10 @@ Choose the map under **Game mode**. Online, the host chooses it.
 
 **Drifting** scores points on both maps. Mizuiro Bay has six drift zones, marked with pink and blue kerbs, where points count double and sliding fills your boost. Hitting a wall loses the points you have not banked yet. Your best score on each map is kept in the browser.
 
+**The start:** during the countdown, tap the gas to keep the revs in the green until GO. That gives a perfect start. Too many revs and the wheels spin.
+
+**Watching:** once you finish an online race, or in any replay, press left or right (LB or RB on a controller) to switch between drivers.
+
 **Garage:** the panel under the car shows its stats. Green and red blocks compare the part you picked with the one you started from. Pick a stat to read what it does. **Freeze car** (F on a keyboard, Y on a controller) stops the car turning.
 
 **License plates** show each driver's name on the back of the car. Pick your plate, name and border colors in the garage under **Plate**. The colors are kept in that browser.
