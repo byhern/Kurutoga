@@ -1,6 +1,23 @@
 # Kurotōge: midnight duel
 
-A retro 3D midnight mountain-pass racing game that runs in the browser. Duel a rival, race a five-car grid, or play a friend online with a four-digit room code.
+A retro 3D midnight racing game that runs in the browser. Duel a rival, race a five-car grid, or play friends online with a four-digit room code.
+
+## Maps
+
+Choose the map under **Game mode**. Online, the host chooses it.
+
+- **Kurotōge pass**: the mountain road, downhill, uphill or both.
+- **Mizuiro Bay**: a harbour city at night, about 80 seconds a lap on a four-lane road, with a glass tunnel under the sea. Duels are one lap per run. Grid and points races are three laps, and the sun comes up on the last one. The road splits: the high road has four quick bends, the low road is longer with three big ones, and they take about the same time. A green sign marks a narrow shortcut through the greenhouses.
+
+**Drifting** scores points on both maps. Mizuiro Bay has six drift zones, marked with pink and blue kerbs, where points count double and sliding fills your boost. Hitting a wall loses the points you have not banked yet. Your best score on each map is kept in the browser.
+
+**Garage:** the panel under the car shows its stats. Green and red blocks compare the part you picked with the one you started from. Pick a stat to read what it does. **Freeze car** (F on a keyboard, Y on a controller) stops the car turning.
+
+**License plates** show each driver's name on the back of the car. Pick your plate, name and border colors in the garage under **Plate**. The colors are kept in that browser.
+
+The four mountain rivals each use a part you can win by beating them in a duel: **Ember Rims** (Slope Rats, 30 kg lighter), **Night Pipes** (Night Shift), **Yokai Tyres** (Apex Yokai) and the **Ghost Wing** (Ghost King).
+
+Three city rivals each use a part you can win by beating them in a duel: **Tide Tyres** (Tide Rider), **Manta Wing** (Manta GP) and **Abyss Kit** (Deep King). Won parts are kept in that browser. With an account, save a car that uses the part and it unlocks on your other devices too.
 
 ## Put it online with GitHub Pages
 
@@ -11,22 +28,24 @@ A retro 3D midnight mountain-pass racing game that runs in the browser. Duel a r
 
 On GitHub Free, the repository must be public for Pages to work.
 
-## Play online
+## Play online, 2 to 4 drivers
 
 1. One player opens the **Online** tab and presses **Host a room**.
-2. The host picks the course and weather and shares the four-digit code.
-3. The other player opens the same page, enters the code, builds a car and presses **Ready**.
-4. The host presses **Start duel**. It is best of three.
+2. The host picks the map, course and weather and shares the four-digit code.
+3. Up to three others open the same page, enter the code, build a car and press **Ready**.
+4. The host starts once at least one other driver is ready. Anyone who is not ready sits that one out.
+
+**Two drivers** race a duel, best of three. The first front bumper across the line takes the run. **Three or four** race three times for points: 4 for first, then 3, 2 and 1. Last place starts at the front of the next race. If someone leaves, the others carry on. If the host leaves, the race ends.
 
 No account is needed for room codes. Keep the game window visible during a race, because browsers pause hidden tabs.
 
 ## How online play works
 
-The free public [PeerJS](https://peerjs.com) service introduces the two browsers. After that the race data goes directly between them, so each player's browser can see the other's IP address. Some school, work and mobile networks block direct connections. If that happens, try another network.
+The free public [PeerJS](https://peerjs.com) service introduces the browsers. After that each guest talks directly to the host, and the host passes positions on to the others, so the host's and each guest's browsers can see each other's IP address. The player with the best computer and connection should host. Some school, work and mobile networks block direct connections. If that happens, try another network.
 
 ## Graphics
 
-The game starts on **Chromebook** quality so it runs on modest laptops. On a gaming PC, choose **High** under **Graphics** and your choice is remembered on that device. There is an FPS counter in the same place.
+The game starts on **Medium** quality. Choose **Low** on an older laptop or **High** on a gaming PC, and your choice is remembered on that device. There is an FPS counter in the same place.
 
 ## Libraries
 
