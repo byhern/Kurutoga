@@ -1,31 +1,38 @@
 # Kurotōge: midnight duel
 
-A retro 3D midnight racing game that runs in the browser. Duel a rival, race a five-car grid, or play friends online with a four-digit room code.
+A low-poly 3D midnight racing game that runs in the browser. Start a career with $2,000 and an old Kitsune, build anything in the open garage, or play friends online with a four-digit room code.
+
+## Career
+
+- You start with **$2,000** and a stock Kitsune. Everything else is bought with cash.
+- There are eight rivals, four on each map. Beat one in a best of three to earn cash, win their part and open the next one. The bay opens after your first win on the pass.
+- A loss still pays a little. A rematch pays half. Grid races pay by place. Clean driving, drifting and perfect launches pay extra.
+- Beat all eight and **Kings' Night** opens: both bosses on one grid.
+- Parts you buy fit every car you own, and each car remembers its own setup.
+- Career is separate from the **Open garage**, where every part is free apart from the rivals' prize parts. Quick races and online races use the open garage.
+
+## How parts work
+
+Every part gives something and takes something. Bodies, kits, spoilers, exhausts, paint and rims are mostly taste: pick what you like to look at and listen to. The parts under the hood (engine tune, cooling, gearbox, brakes, differential, weight) do the heavy lifting. Engines come in small, mid-size and big: a V12 really is faster than a small four, and it is heavier and dearer too.
+
+Six boosts are tuned to be worth about the same over a lap: nitrous, overboost, anti-lag, slipstream kit, launch control and the hybrid battery.
 
 ## Maps
 
-Choose the map under **Game mode**. Online, the host chooses it.
-
 - **Kurotōge pass**: the mountain road, downhill, uphill or both.
-- **Mizuiro Bay**: a harbour city at night, about 80 seconds a lap on a four-lane road, with a glass tunnel under the sea. Duels are one lap per run. Grid and points races are three laps, and the sun comes up on the last one. The road splits: the high road has four quick bends, the low road is longer with three big ones, and they take about the same time. A green sign marks a narrow shortcut through the greenhouses.
+- **Mizuiro Bay**: a harbour city at night, about 80 seconds a lap, with shopping streets, a monorail and a glass tunnel under the sea. Duels are one lap per run. Grid and points races are three laps, and the sun comes up on the last one. The road splits: the high road has four quick bends, the low road is longer with three big ones. A green sign marks a narrow shortcut through the greenhouses.
 
-**Drifting** scores points on both maps. Mizuiro Bay has six drift zones, marked with pink and blue kerbs, where points count double and sliding fills your boost. Hitting a wall loses the points you have not banked yet. Your best score on each map is kept in the browser.
+**Drifting** scores points on both maps. Mizuiro Bay has drift zones, marked with pink and blue kerbs, where points count double and sliding fills your boost. Hitting a wall loses the points you have not banked yet.
 
 **The start:** during the countdown, tap the gas to keep the revs in the green until GO. That gives a perfect launch. Too many revs and the wheels spin.
 
-**Boomerang:** race down, drift round the last traffic cone at the far end of the lot (the checkpoint) and race back up. Cars that have passed the checkpoint and cars that have not go straight through each other, so there are no head-on crashes.
+**Boomerang:** race down, drift round the last traffic cone at the far end of the lot (the checkpoint) and race back up. Cars that have passed the checkpoint and cars that have not go straight through each other.
 
-**Contact:** the driver who starts it gets a strike. It costs speed, boost and engine power, and each strike is worse than the last. A hard hit counts twice. A strike fades after 25 clean seconds. Rubbing side by side never gives a strike.
+**Contact:** the driver who starts it gets a strike. It costs speed, boost and engine power, and each strike is worse than the last. A hard hit counts twice. A strike fades after 25 clean seconds. Rubbing side by side never gives a strike. A car riding a gutter can't get a strike or be knocked out.
 
 **Watching:** once you finish an online race, or in any replay, press left or right (LB or RB on a controller) to switch between drivers.
 
-**Garage:** the panel under the car shows its stats. Green and red blocks compare the part you picked with the one you started from. Pick a stat to read what it does. **Freeze car** (F on a keyboard, Y on a controller) stops the car turning.
-
-**License plates** show each driver's name on the back of the car. Pick your plate, name and border colors in the garage under **Plate**. The colors are kept in that browser.
-
-The four mountain rivals each use a part you can win by beating them in a duel: **Ember Rims** (Slope Rats, 30 kg lighter), **Night Pipes** (Night Shift), **Yokai Tyres** (Apex Yokai) and the **Ghost Wing** (Ghost King).
-
-Three city rivals each use a part you can win by beating them in a duel: **Tide Tyres** (Tide Rider), **Manta Wing** (Manta GP) and **Abyss Kit** (Deep King). Won parts are kept in that browser. With an account, save a car that uses the part and it unlocks on your other devices too.
+**License plates** show each driver's name on the back of the car. Pick the colors in the garage under **Style**, **Plate**.
 
 ## Put it online with GitHub Pages
 
@@ -38,7 +45,7 @@ On GitHub Free, the repository must be public for Pages to work.
 
 ## Play online, 2 to 4 drivers
 
-1. One player opens the **Online** tab and presses **Host a room**.
+1. One player opens **Online** and presses **Host a room**.
 2. The host picks the map, course and weather and shares the four-digit code.
 3. Up to three others open the same page, enter the code, build a car and press **Ready**.
 4. The host starts once at least one other driver is ready. Anyone who is not ready sits that one out.
@@ -53,7 +60,7 @@ The free public [PeerJS](https://peerjs.com) service introduces the browsers. Af
 
 ## Graphics
 
-The game starts on **Medium** quality. Choose **Low** on an older laptop or **High** on a gaming PC, and your choice is remembered on that device. There is an FPS counter in the same place.
+The game starts on **Medium** quality. Choose **Low** on an older laptop or **High** on a gaming PC, and your choice is remembered on that device. **Sharpness** on Auto lets the game soften the picture for a moment to stay smooth. There is an FPS counter in the same place, under **Settings**.
 
 ## Libraries
 
@@ -61,7 +68,9 @@ The game starts on **Medium** quality. Choose **Low** on an older laptop or **Hi
 
 ## Accounts and friends
 
-Players can log in with Google under **Friends**. They pick a unique driver name, their three saved cars follow them to any device, and they can add friends by name and challenge anyone who is online. Other players see the driver name, when that player was last online (friends only) and the win record. They never see an email address or real name.
+**Updating from an earlier version:** paste the new `firestore.rules` into Firebase once more (step 2 below). Without it, everything still works, but a career is only saved on the device it was played on.
+
+Players can log in with Google under **Friends**. They pick a unique driver name, their three saved cars and their career follow them to any device, and they can add friends by name and challenge anyone who is online. Other players see the driver name, when that player was last online (friends only) and the win record. They never see an email address or real name.
 
 Accounts run on a Firebase project. To switch them on, the project owner does this once in the [Firebase console](https://console.firebase.google.com):
 
@@ -74,4 +83,7 @@ If the account service cannot be reached, racing, room codes and garage codes st
 
 ## Saved cars without an account
 
-Three cars are kept in each player's own browser. To move them, open Car, Saved, press **Copy my code**, and paste the code on the other device.
+Three cars and the career are kept in each player's own browser. To move them, open **Settings**, press **Copy my code**, and paste the code on the other device.
+
+## Cars and rims
+All nine cars and every rim are original designs built by code for this game. No outside 3D models are used.
