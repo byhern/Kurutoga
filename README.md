@@ -30,7 +30,7 @@ Six boosts are tuned to be worth about the same over a lap: nitrous, overboost, 
 
 **Contact:** the driver who starts it gets a strike. It costs speed, boost and engine power, and each strike is worse than the last. A hard hit counts twice. A strike fades after 25 clean seconds. Rubbing side by side never gives a strike. A car riding a gutter can't get a strike or be knocked out.
 
-**Watching:** once you finish an online race, or in any replay, press left or right (LB or RB on a controller) to switch between drivers.
+**Watching:** once you finish an online race, or in any replay, press left or right to switch between drivers. On a controller use LB and RB, the D-pad or the left stick.
 
 **License plates** show each driver's name on the back of the car. Pick the colors in the garage under **Style**, **Plate**.
 
