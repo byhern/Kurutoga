@@ -60,7 +60,7 @@ The free public [PeerJS](https://peerjs.com) service introduces the browsers. Af
 
 ## Graphics
 
-The game starts on **Medium** quality. Choose **Low** on an older laptop or **High** on a gaming PC, and your choice is remembered on that device. **Sharpness** on Auto lets the game soften the picture for a moment to stay smooth. There is an FPS counter in the same place, under **Settings**.
+The game starts on **Medium** quality. Choose **Low** on an older laptop or **High** on a gaming PC, and your choice is remembered on that device. **Sharpness** on Auto lets the game soften the picture for a moment to stay smooth. There is an FPS counter in the same place, under **Settings**, and so is **Dashboard color**: Midnight, Violet, Black, or matched to your underglow or your car.
 
 ## Libraries
 
