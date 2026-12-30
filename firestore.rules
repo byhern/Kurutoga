@@ -46,13 +46,17 @@ service cloud.firestore {
           || (nameAfter(newData().key).uid == me() && nameAfter(resource.data.key).uid == ''));
     }
 
-    // Saved cars: only their owner can see or change them.
+    // Saved cars and career: only their owner can see or change them.
     match /garages/{uid}/slots/{slot} {
       allow read: if signedIn() && uid == me();
       allow create, update: if signedIn() && uid == me()
-        && slot.matches('^slot[123]$')
-        && newData().keys().hasOnly(['car', 'at'])
-        && newData().car.keys().hasOnly(['body', 'paint', 'rim', 'glow', 'eng', 'boost', 'exh', 'wing', 'sus', 'tyre']) && newData().at is number;
+        && newData().at is number
+        && ((slot.matches('^slot[123]$')
+              && newData().keys().hasOnly(['car', 'at'])
+              && newData().car.keys().hasOnly(['body', 'paint', 'rim', 'glow', 'eng', 'boost', 'exh', 'wing', 'sus', 'tyre']))
+          || (slot == 'career'
+              && newData().keys().hasOnly(['json', 'at'])
+              && newData().json is string && newData().json.size() < 20000));
       allow delete: if signedIn() && uid == me();
     }
 
