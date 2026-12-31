@@ -16,6 +16,8 @@ service cloud.firestore {
     // One document per driver name. This is what makes names unique.
     match /names/{key} {
       allow get: if signedIn();
+      // deleting an account frees its name, in the same step as its driver card
+      allow delete: if signedIn() && resource.data.uid == me() && !existsAfter(/databases/$(database)/documents/users/$(me()));
       allow create: if signedIn()
         && newData().keys().hasOnly(['uid', 'at'])
         && newData().uid == me() && newData().at == request.time
@@ -30,6 +32,7 @@ service cloud.firestore {
     // Public driver card: the name only, never an email or a real name.
     match /users/{uid} {
       allow get: if signedIn();
+      allow delete: if signedIn() && uid == me() && !existsAfter(/databases/$(database)/documents/names/$(resource.data.key));
       allow create: if signedIn() && uid == me()
         && newData().keys().hasOnly(['name', 'key', 'at'])
         && newData().name.matches('^[A-Za-z0-9_]{3,16}$')
@@ -101,7 +104,8 @@ service cloud.firestore {
           && newData().diff(resource.data).affectedKeys().hasOnly(['a'])
           && newData().a == resource.data.a + 1));
       allow delete: if signedIn() && me() in resource.data.users
-        && (resource.data.st != 'no' || resource.data.from != me());
+        && (resource.data.st != 'no' || resource.data.from != me()
+          || !exists(/databases/$(database)/documents/users/$(me())));
     }
   }
 }
