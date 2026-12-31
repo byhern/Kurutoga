@@ -15,7 +15,7 @@ A low-poly 3D midnight racing game that runs in the browser. Start a career with
 
 Every part gives something and takes something. Bodies, kits, spoilers, exhausts, paint and rims are mostly taste: pick what you like to look at and listen to. The parts under the hood (engine tune, cooling, gearbox, brakes, differential, weight) do the heavy lifting. Engines come in small, mid-size and big: a V12 really is faster than a small four, and it is heavier and dearer too.
 
-Six boosts are tuned to be worth about the same over a lap: nitrous, overboost, anti-lag, slipstream kit, launch control and the hybrid battery.
+Seven boosts are tuned to be worth about the same over a lap: nitrous, overboost, anti-lag, slipstream kit, launch control, the hybrid battery and the Fizz Bottle, which Soda Pop hands over when you win.
 
 ## Maps
 
